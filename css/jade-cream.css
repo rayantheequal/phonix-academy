@@ -322,6 +322,34 @@ h1, h2, h3, .brand-title {
   will-change: opacity, transform;
 }
 
+.pa-kl-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at center, #ff382c 0%, #e10d2c 42%, #4b0013 100%);
+  opacity: 0;
+  animation: paRedFlash 3.2s ease-out both;
+}
+
+@keyframes paRedFlash {
+  0%, 66%, 100% { opacity: 0; }
+  71% { opacity: 1; }
+  76% { opacity: 0.82; }
+  82% { opacity: 0; }
+}
+
+#preloader.pa-kinetic-loader.is-exit .pa-kl-flash {
+  background: #fff;
+  animation: paWhiteReveal 760ms ease-out both;
+}
+
+@keyframes paWhiteReveal {
+  0% { opacity: 0; }
+  10%, 58% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 #preloader.pa-kinetic-loader.is-exit .pa-kl-inner {
   opacity: 0;
   transform: translateY(-8px) scale(1.02);
@@ -358,13 +386,15 @@ h1, h2, h3, .brand-title {
   border-radius: 20px;
   object-fit: contain;
   transform-origin: 50% 38%;
-  animation: paPhoenixFlap 1.45s cubic-bezier(0.42, 0, 0.58, 1) 2;
+  will-change: transform;
+  animation: paPhoenixFlap 1.05s cubic-bezier(0.42, 0, 0.58, 1) 3;
 }
 
 @keyframes paPhoenixFlap {
   0%, 100% { transform: translateY(0) scaleY(1); }
-  38% { transform: translateY(-4px) scaleY(0.88); }
-  62% { transform: translateY(2px) scaleY(1.03); }
+  34% { transform: translateY(-7px) scaleY(0.82); }
+  58% { transform: translateY(3px) scaleY(1.06); }
+  78% { transform: translateY(-2px) scaleY(0.94); }
 }
 
 .pa-kl-emblem::after {
@@ -499,7 +529,7 @@ h1, h2, h3, .brand-title {
 .pa-reveal.is-in { opacity: 1; transform: translateY(0) scale(1); }
 
 @media (prefers-reduced-motion: reduce) {
-  body, .spa-page, .pa-reveal, .card, .btn, .nav-link, .pa-ambient-bg, .hero-card::before, .pa-kl-emblem, .pa-kl-emblem::before, .pa-kl-emblem::after, .pa-kl-photo, .pa-kl-brand-mark, .pa-kl-brand-mark > span, .pa-kl-title, .pa-kl-sub, .pa-kl-phase::before {
+  body, .spa-page, .pa-reveal, .card, .btn, .nav-link, .pa-ambient-bg, .hero-card::before, .pa-kl-emblem, .pa-kl-emblem::before, .pa-kl-emblem::after, .pa-kl-flash, .pa-kl-photo, .pa-kl-brand-mark, .pa-kl-brand-mark > span, .pa-kl-title, .pa-kl-sub, .pa-kl-phase::before {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -55,6 +55,7 @@
     pre.setAttribute("aria-label", "در حال آماده‌سازی صفحه");
     pre.innerHTML = [
       '<div class="pa-kl-curtain" aria-hidden="true"></div>',
+      '<div class="pa-kl-flash" aria-hidden="true"></div>',
       '<div class="pa-kl-inner">',
       '  <div class="pa-kl-emblem" aria-hidden="true">',
       '    <img class="pa-kl-photo" src="assets/images/preloader-phoenix.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">',
@@ -95,7 +96,7 @@
       }
 
       if (raw >= 1) {
-        setTimeout(finish, 120);
+        finish();
         return;
       }
       requestAnimationFrame(tick);
