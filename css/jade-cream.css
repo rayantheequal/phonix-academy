@@ -551,8 +551,9 @@ h1, h2, h3, .brand-title {
   .nav-link.active, .nav-link:hover { background: transparent !important; border-color: transparent !important; }
 }
 
-/* Fullscreen circular mobile menu */
+/* Opaque mobile side navigation drawer */
 .menu-btn { display: none; }
+.nav-backdrop { display: none; }
 @media (max-width: 767px) {
   .nav-pill { display: none; }
   .site-header { position: sticky; top: 0; z-index: 100; }
@@ -573,24 +574,75 @@ h1, h2, h3, .brand-title {
   .js .header-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
   .js .brand-sub { display: none; }
   .js .brand-logo { width: 42px; height: 44px; }
+  .js .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.68);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms var(--ease-out), visibility 0s 300ms;
+  }
+  .nav-open .nav-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 300ms var(--ease-out), visibility 0s;
+  }
   .js .site-header nav {
-    position: fixed; inset: 0; z-index: 110; width: auto;
-    background: #080d0b;
-    clip-path: circle(0 at 92% 36px); visibility: hidden;
-    transition: clip-path 780ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 780ms;
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 110;
+    width: min(86vw, 340px);
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: env(safe-area-inset-top);
+    background: linear-gradient(160deg, #101c17, #09100d 72%);
+    border-inline-start: 1px solid rgba(216, 157, 84, 0.3);
+    box-shadow: -24px 0 70px rgba(0, 0, 0, 0.48);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 360ms var(--ease-out), visibility 0s 360ms;
   }
   .nav-open .site-header nav {
-    clip-path: circle(150% at 92% 36px); visibility: visible;
-    transition: clip-path 780ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 360ms var(--ease-out), visibility 0s;
   }
-  .js .nav-list { display: flex; flex-direction: column; gap: 6px; padding: 96px 24px 24px; }
+  .js .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: calc(76px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  }
   .js .nav-list li { width: min(100%, 420px); }
   .js .nav-list li {
     opacity: 0; transform: translate3d(0, 20px, 0);
     transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .nav-open .nav-list li { opacity: 1; transform: none; transition-delay: calc(.18s + var(--n) * 60ms); }
-  .js .nav-link { font-size: 1.25rem; justify-content: flex-start; min-height: 54px; padding: 0 14px; }
+  .js .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1px solid rgba(246, 239, 227, 0.08);
+    border-radius: 12px;
+    background: rgba(246, 239, 227, 0.025);
+    font-size: 1rem;
+  }
+  .js .nav-link.active {
+    border-color: rgba(216, 157, 84, 0.38);
+    background: linear-gradient(135deg, rgba(31, 110, 87, 0.48), rgba(216, 157, 84, 0.14));
+  }
   .hero { padding: 20px 0 16px; }
   .hero-card { padding: 20px 16px; }
   .hero-split { gap: 18px; }

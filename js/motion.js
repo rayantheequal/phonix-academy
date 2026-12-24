@@ -107,7 +107,7 @@
     setTimeout(updatePillToActive, 80);
   }
 
-  // Fullscreen circular mobile menu toggle
+  // Mobile side navigation drawer
   if (header && list && !header.querySelector(".menu-btn")) {
     var nav = header.querySelector("nav");
     var headerInner = header.querySelector(".header-inner");
@@ -120,7 +120,14 @@
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", list.id);
     btn.innerHTML = "<span></span><span></span>";
-    if (headerInner && nav) headerInner.insertBefore(btn, nav);
+    var backdrop = document.createElement("button");
+    backdrop.className = "nav-backdrop";
+    backdrop.type = "button";
+    backdrop.setAttribute("aria-label", "بستن منو");
+    if (headerInner && nav) {
+      headerInner.insertBefore(btn, nav);
+      headerInner.insertBefore(backdrop, nav);
+    }
     function setMenu(open) {
       root.classList.toggle("nav-open", open);
       btn.setAttribute("aria-expanded", String(open));
@@ -128,6 +135,7 @@
       document.body.style.overflow = open ? "hidden" : "";
     }
     btn.addEventListener("click", function () { setMenu(!root.classList.contains("nav-open")); });
+    backdrop.addEventListener("click", function () { setMenu(false); });
     list.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     window.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
     matchMedia("(min-width: 768px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
