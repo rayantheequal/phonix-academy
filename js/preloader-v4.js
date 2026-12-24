@@ -3,7 +3,7 @@
   "use strict";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var INTRO_MS = reducedMotion ? 500 : 2500;
+  var INTRO_MS = reducedMotion ? 500 : 3200;
   var EXIT_HOLD_MS = reducedMotion ? 40 : 760;
 
   // Ensure continuous ambient aurora backdrop + top scroll progress rail exist once
@@ -43,7 +43,7 @@
   if (document.body) ensureContinuousLayers();
   else document.addEventListener("DOMContentLoaded", ensureContinuousLayers);
 
-  // Cinematic preloader: self-drawing phoenix emblem and curtain reveal
+  // Cinematic preloader: photoreal phoenix, illuminated logo, and fade reveal
   var pre = document.getElementById("preloader");
   var seen = false;
   try { seen = sessionStorage.getItem("pa-pre-v5") === "1"; } catch (e) {}
@@ -57,44 +57,9 @@
       '<div class="pa-kl-curtain" aria-hidden="true"></div>',
       '<div class="pa-kl-inner">',
       '  <div class="pa-kl-emblem" aria-hidden="true">',
-      '    <div class="pa-kl-glow"></div>',
-      '    <svg class="pa-kl-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">',
-      '      <defs>',
-      '        <linearGradient id="paGradMain" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">',
-      '          <stop offset="0%" stop-color="#35a482"/>',
-      '          <stop offset="40%" stop-color="#7ec8d4"/>',
-      '          <stop offset="72%" stop-color="#d89d54"/>',
-      '          <stop offset="100%" stop-color="#cf9ab0"/>',
-      '        </linearGradient>',
-      '        <linearGradient id="paGradWarm" x1="20" y1="220" x2="220" y2="20" gradientUnits="userSpaceOnUse">',
-      '          <stop offset="0%" stop-color="#c86440"/>',
-      '          <stop offset="55%" stop-color="#f3d2a4"/>',
-      '          <stop offset="100%" stop-color="#35a482"/>',
-      '        </linearGradient>',
-      '      </defs>',
-      '      <g class="pa-orbit-cw">',
-      '        <circle cx="120" cy="120" r="102" stroke="url(#paGradMain)" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 8"/>',
-      '        <circle cx="120" cy="18" r="2.6" fill="#f3d2a4"/>',
-      '      </g>',
-      '      <g class="pa-orbit-ccw">',
-      '        <circle cx="120" cy="120" r="82" stroke="url(#paGradWarm)" stroke-opacity="0.4" stroke-width="1.1" stroke-dasharray="28 14"/>',
-      '        <circle cx="202" cy="120" r="2.4" fill="#7ec8d4"/>',
-      '        <circle cx="38" cy="120" r="2.4" fill="#cf9ab0"/>',
-      '      </g>',
-      '      <!-- Symmetrical Phoenix Wings / Neural Crest Paths -->',
-      '      <path class="pa-draw-path" d="M120 176 C120 132, 92 104, 48 92 C66 116, 86 128, 114 140" stroke="url(#paGradMain)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-      '      <path class="pa-draw-path delay-1" d="M120 176 C120 132, 148 104, 192 92 C174 116, 154 128, 126 140" stroke="url(#paGradMain)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-      '      <path class="pa-draw-path delay-2" d="M120 156 C100 120, 82 90, 70 64 C92 78, 108 98, 120 116 C132 98, 148 78, 170 64 C158 90, 140 120, 120 156 Z" stroke="url(#paGradWarm)" stroke-width="1.75" stroke-linejoin="round"/>',
-      '      <path class="pa-draw-path delay-3" d="M120 116 L120 52 M104 72 L120 52 L136 72" stroke="#f6efe3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
-      '      <!-- Neural Anchor Nodes -->',
-      '      <circle class="pa-node d1" cx="120" cy="52" r="3.4" fill="#f3d2a4"/>',
-      '      <circle class="pa-node d2" cx="70" cy="64" r="2.6" fill="#7ec8d4"/>',
-      '      <circle class="pa-node d2" cx="170" cy="64" r="2.6" fill="#cf9ab0"/>',
-      '      <circle class="pa-node d3" cx="48" cy="92" r="2.4" fill="#35a482"/>',
-      '      <circle class="pa-node d3" cx="192" cy="92" r="2.4" fill="#e89573"/>',
-      '      <circle class="pa-node d4" cx="120" cy="120" r="4" fill="#f6efe3"/>',
-      '    </svg>',
+      '    <img class="pa-kl-photo" src="assets/images/preloader-phoenix.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">',
       '  </div>',
+      '  <div class="pa-kl-brand-mark" aria-hidden="true"><span></span><img src="assets/images/logo-96.webp" alt="" width="82" height="86"></div>',
       '  <div class="pa-kl-mask"><p class="pa-kl-title">آکادمی فونیکس</p></div>',
       '  <div class="pa-kl-mask"><p class="pa-kl-sub">روان‌درمانی، طرحواره‌درمانی و شناخت ناخودآگاه</p></div>',
       '  <p class="pa-kl-phase" id="paKlPhase" aria-live="polite">آماده‌سازی فضا...</p>',
