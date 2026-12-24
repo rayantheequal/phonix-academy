@@ -1,41 +1,18 @@
-/* آکادمی فونیکس — Beta 4.2 (Awwwards Kinetic Preloader + Continuous Scroll & Ambient Motion) */
+/* آکادمی فونیکس — Beta 5 (Cinematic Intro + Mobile Motion) */
 (function () {
   "use strict";
 
-  var INTRO_MS = 4000;
-  var EXIT_HOLD_MS = 900;
+  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var INTRO_MS = reduceMotion ? 320 : 2700;
+  var EXIT_HOLD_MS = reduceMotion ? 0 : 900;
 
-  // Ensure continuous ambient aurora backdrop + top scroll progress rail exist once
+  // Ensure the ambient aurora backdrop exists once
   function ensureContinuousLayers() {
     if (!document.querySelector(".pa-ambient-bg")) {
       var bg = document.createElement("div");
       bg.className = "pa-ambient-bg";
       bg.setAttribute("aria-hidden", "true");
       document.body.insertBefore(bg, document.body.firstChild);
-    }
-    if (!document.querySelector(".pa-scroll-rail")) {
-      var rail = document.createElement("div");
-      rail.className = "pa-scroll-rail";
-      rail.setAttribute("aria-hidden", "true");
-      rail.innerHTML = '<i id="paScrollFill"></i>';
-      document.body.insertBefore(rail, document.body.firstChild);
-
-      var fill = document.getElementById("paScrollFill");
-      var rafPending = false;
-      function updateScroll() {
-        rafPending = false;
-        var h = document.documentElement.scrollHeight - window.innerHeight;
-        var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-        if (fill) fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
-      }
-      window.addEventListener("scroll", function () {
-        if (!rafPending) {
-          rafPending = true;
-          requestAnimationFrame(updateScroll);
-        }
-      }, { passive: true });
-      window.addEventListener("resize", updateScroll, { passive: true });
-      updateScroll();
     }
   }
 
@@ -45,7 +22,7 @@
   // Kinetic Awwwards-style preloader (SVG self-drawing phoenix/neural emblem + counter 000->100 + curtain wipe)
   var pre = document.getElementById("preloader");
   var seen = false;
-  try { seen = sessionStorage.getItem("pa-pre-v42") === "1"; } catch (e) {}
+  try { seen = sessionStorage.getItem("pa-pre-v5") === "1"; } catch (e) {}
 
   if (pre && !seen) {
     pre.className = "pa-kinetic-loader";
@@ -94,29 +71,15 @@
       '  </div>',
       '  <div class="pa-kl-mask"><p class="pa-kl-title">آکادمی فونیکس</p></div>',
       '  <div class="pa-kl-mask"><p class="pa-kl-sub">روان‌درمانی، طرحواره‌درمانی و شناخت ناخودآگاه</p></div>',
-      '  <div class="pa-kl-meter">',
-      '    <span class="pa-kl-counter" id="paKlCount">000</span>',
-      '    <div class="pa-kl-track"><i id="paKlBar"></i></div>',
-      '  </div>',
-      '  <p class="pa-kl-phase" id="paKlPhase">آماده‌سازی فضا...</p>',
       '</div>'
     ].join("");
 
-    var bar = document.getElementById("paKlBar");
-    var countEl = document.getElementById("paKlCount");
-    var phaseEl = document.getElementById("paKlPhase");
-    var start = performance.now();
-    var phaseStep = 0;
     var exiting = false;
-
-    function easeOutCubic(x) {
-      return 1 - Math.pow(1 - x, 3);
-    }
 
     function finish() {
       if (exiting) return;
       exiting = true;
-      try { sessionStorage.setItem("pa-pre-v42", "1"); } catch (e) {}
+      try { sessionStorage.setItem("pa-pre-v5", "1"); } catch (e) {}
       pre.classList.add("is-exit");
       setTimeout(function () {
         pre.classList.add("is-done");
@@ -124,30 +87,7 @@
       }, EXIT_HOLD_MS);
     }
 
-    function tick(now) {
-      if (exiting) return;
-      var raw = Math.min(1, (now - start) / INTRO_MS);
-      var eased = easeOutCubic(raw);
-      var pct = Math.round(eased * 100);
-      if (bar) bar.style.transform = "scaleX(" + eased.toFixed(4) + ")";
-      if (countEl) countEl.textContent = String(pct).padStart(3, "0");
-
-      if (phaseStep === 0 && raw >= 0.34) {
-        phaseStep = 1;
-        if (phaseEl) phaseEl.textContent = "ترسیم الگوهای ذهن و شناخت...";
-      } else if (phaseStep === 1 && raw >= 0.72) {
-        phaseStep = 2;
-        if (phaseEl) phaseEl.textContent = "ورود به فضای امن جلسات";
-      }
-
-      if (raw >= 1) {
-        if (countEl) countEl.textContent = "100";
-        setTimeout(finish, 180);
-        return;
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+    setTimeout(finish, INTRO_MS);
   } else if (pre) {
     pre.remove();
   }

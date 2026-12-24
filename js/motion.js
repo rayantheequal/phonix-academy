@@ -1,4 +1,4 @@
-/* آکادمی فونیکس — Beta 3 Signature Motion (harmonized with Beta 4 palette & SPA preview) */
+/* آکادمی فونیکس — Beta 5 Signature Motion (harmonized with palette & SPA preview) */
 (function () {
   "use strict";
   var root = document.documentElement;
