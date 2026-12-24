@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# پس از انتشار، آدرس واقعی را جایگزین کنید
+Sitemap: https://rayantheequal.github.io/phonix-academy/sitemap.xml
