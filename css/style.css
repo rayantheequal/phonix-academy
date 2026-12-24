@@ -50,8 +50,10 @@ a {
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-a:hover {
-  color: var(--brown-dark);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--brown-dark);
+  }
 }
 
 .container {
@@ -118,11 +120,18 @@ a:hover {
   color: var(--text-main);
 }
 
-.nav-link:hover,
 .nav-link.active {
   background-color: var(--green-light);
   color: var(--green-calm);
   font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    background-color: var(--green-light);
+    color: var(--green-calm);
+    font-weight: 600;
+  }
 }
 
 /* Hero & Sections */
@@ -244,9 +253,11 @@ p {
   color: #ffffff;
 }
 
-.btn-primary:hover {
-  background-color: #3f5b4a;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #3f5b4a;
+    color: #ffffff;
+  }
 }
 
 .btn-secondary {
@@ -255,8 +266,10 @@ p {
   border-color: var(--brown-soft);
 }
 
-.btn-secondary:hover {
-  background-color: var(--bg-warm);
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background-color: var(--bg-warm);
+  }
 }
 
 .btn-ghost {
@@ -265,9 +278,11 @@ p {
   border-color: var(--gray-border);
 }
 
-.btn-ghost:hover {
-  background-color: var(--bg-warm);
-  color: var(--text-main);
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    background-color: var(--bg-warm);
+    color: var(--text-main);
+  }
 }
 
 /* Forms & Multi-Step Intake */
@@ -449,7 +464,10 @@ body { background: radial-gradient(900px 420px at 80% -80px, rgba(232,105,58,.16
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-title { color: var(--brown-dark); }
 .nav-link { color: var(--text-main); }
-.nav-link.active, .nav-link:hover { background: var(--green-light); color: var(--brown-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover { background: var(--green-light); color: var(--brown-dark); }
+}
+.nav-link.active { background: var(--green-light); color: var(--brown-dark); }
 .hero-card { background: linear-gradient(160deg, #1d1814, #120f0c); border: 1px solid var(--gray-border); box-shadow: var(--shadow); }
 .hero-split { display: grid; gap: 24px; align-items: center; }
 .hero-text { min-width: 0; }
@@ -458,11 +476,17 @@ body { background: radial-gradient(900px 420px at 80% -80px, rgba(232,105,58,.16
 .hero-media img { aspect-ratio: 4 / 5; object-fit: cover; }
 .card { background: var(--surface); border: 1px solid var(--gray-border); }
 .btn-primary { background: linear-gradient(135deg, #f0b84a, #d9741f); color: #1a1006; border-color: transparent; }
-.btn-primary:hover { background: linear-gradient(135deg, #f7c660, #e6832f); color: #1a1006; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: linear-gradient(135deg, #f7c660, #e6832f); color: #1a1006; }
+}
 .btn-secondary { background: transparent; color: var(--brown-dark); border: 1.5px solid var(--brown-soft); }
-.btn-secondary:hover { background: var(--green-light); color: var(--brown-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover { background: var(--green-light); color: var(--brown-dark); }
+}
 .btn-ghost { background: transparent; color: var(--text-main); border: 1.5px solid var(--gray-border); }
-.btn-ghost:hover { background: var(--bg-warm); color: var(--text-main); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover { background: var(--bg-warm); color: var(--text-main); }
+}
 input, select, textarea { background: #120f0c; color: var(--text-main); border: 1px solid var(--gray-border); }
 input::placeholder, textarea::placeholder { color: #8d8071; }
 input:focus, select:focus, textarea:focus { border-color: var(--green-calm); outline: none; }
