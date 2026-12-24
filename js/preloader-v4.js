@@ -1,9 +1,10 @@
-/* آکادمی فونیکس — Beta 4.2 (Awwwards Kinetic Preloader + Continuous Scroll & Ambient Motion) */
+/* آکادمی فونیکس — Beta 5 (Cinematic Preloader + Continuous Scroll & Ambient Motion) */
 (function () {
   "use strict";
 
-  var INTRO_MS = 4000;
-  var EXIT_HOLD_MS = 900;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var INTRO_MS = reducedMotion ? 500 : 2500;
+  var EXIT_HOLD_MS = reducedMotion ? 40 : 760;
 
   // Ensure continuous ambient aurora backdrop + top scroll progress rail exist once
   function ensureContinuousLayers() {
@@ -42,14 +43,16 @@
   if (document.body) ensureContinuousLayers();
   else document.addEventListener("DOMContentLoaded", ensureContinuousLayers);
 
-  // Kinetic Awwwards-style preloader (SVG self-drawing phoenix/neural emblem + counter 000->100 + curtain wipe)
+  // Cinematic preloader: self-drawing phoenix emblem and curtain reveal
   var pre = document.getElementById("preloader");
   var seen = false;
-  try { seen = sessionStorage.getItem("pa-pre-v42") === "1"; } catch (e) {}
+  try { seen = sessionStorage.getItem("pa-pre-v5") === "1"; } catch (e) {}
 
   if (pre && !seen) {
     pre.className = "pa-kinetic-loader";
     pre.removeAttribute("aria-hidden");
+    pre.setAttribute("role", "status");
+    pre.setAttribute("aria-label", "در حال آماده‌سازی صفحه");
     pre.innerHTML = [
       '<div class="pa-kl-curtain" aria-hidden="true"></div>',
       '<div class="pa-kl-inner">',
@@ -94,29 +97,19 @@
       '  </div>',
       '  <div class="pa-kl-mask"><p class="pa-kl-title">آکادمی فونیکس</p></div>',
       '  <div class="pa-kl-mask"><p class="pa-kl-sub">روان‌درمانی، طرحواره‌درمانی و شناخت ناخودآگاه</p></div>',
-      '  <div class="pa-kl-meter">',
-      '    <span class="pa-kl-counter" id="paKlCount">000</span>',
-      '    <div class="pa-kl-track"><i id="paKlBar"></i></div>',
-      '  </div>',
-      '  <p class="pa-kl-phase" id="paKlPhase">آماده‌سازی فضا...</p>',
+      '  <p class="pa-kl-phase" id="paKlPhase" aria-live="polite">آماده‌سازی فضا...</p>',
       '</div>'
     ].join("");
 
-    var bar = document.getElementById("paKlBar");
-    var countEl = document.getElementById("paKlCount");
     var phaseEl = document.getElementById("paKlPhase");
     var start = performance.now();
     var phaseStep = 0;
     var exiting = false;
 
-    function easeOutCubic(x) {
-      return 1 - Math.pow(1 - x, 3);
-    }
-
     function finish() {
       if (exiting) return;
       exiting = true;
-      try { sessionStorage.setItem("pa-pre-v42", "1"); } catch (e) {}
+      try { sessionStorage.setItem("pa-pre-v5", "1"); } catch (e) {}
       pre.classList.add("is-exit");
       setTimeout(function () {
         pre.classList.add("is-done");
@@ -127,22 +120,17 @@
     function tick(now) {
       if (exiting) return;
       var raw = Math.min(1, (now - start) / INTRO_MS);
-      var eased = easeOutCubic(raw);
-      var pct = Math.round(eased * 100);
-      if (bar) bar.style.transform = "scaleX(" + eased.toFixed(4) + ")";
-      if (countEl) countEl.textContent = String(pct).padStart(3, "0");
 
-      if (phaseStep === 0 && raw >= 0.34) {
+      if (phaseStep === 0 && raw >= 0.36) {
         phaseStep = 1;
-        if (phaseEl) phaseEl.textContent = "ترسیم الگوهای ذهن و شناخت...";
+        if (phaseEl) phaseEl.textContent = "روشن‌شدن مسیر شناخت...";
       } else if (phaseStep === 1 && raw >= 0.72) {
         phaseStep = 2;
         if (phaseEl) phaseEl.textContent = "ورود به فضای امن جلسات";
       }
 
       if (raw >= 1) {
-        if (countEl) countEl.textContent = "100";
-        setTimeout(finish, 180);
+        setTimeout(finish, 120);
         return;
       }
       requestAnimationFrame(tick);

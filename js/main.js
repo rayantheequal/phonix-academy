@@ -1,4 +1,4 @@
-/* آکادمی فونیکس - Beta 1 */
+/* آکادمی فونیکس - Beta 5 */
 
 
 (function initIntake() {

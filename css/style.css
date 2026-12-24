@@ -1,4 +1,4 @@
-/* آکادمی فونیکس - Beta 1 */
+/* آکادمی فونیکس - Beta 5 */
 :root {
   --bg-cream: #0d0c0b;
   --bg-warm: #15120f;
@@ -439,7 +439,7 @@ input, select, textarea { min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .contact-link { display: inline-block; max-width: 100%; padding: 8px 0; overflow-wrap: anywhere; unicode-bidi: isolate; }
 
-/* Phoenix Academy Beta 1 */
+/* Phoenix Academy Beta 5 */
 @view-transition { navigation: auto; }
 body { background: radial-gradient(900px 420px at 80% -80px, rgba(232,105,58,.16), transparent 70%), var(--bg-cream); animation: pageIn .25s ease-out; }
 @keyframes pageIn { from { opacity: .4; } to { opacity: 1; } }

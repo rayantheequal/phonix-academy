@@ -1,4 +1,4 @@
-/* آکادمی فونیکس — Beta 3 Signature Motion (harmonized with Beta 4 palette & SPA preview) */
+/* آکادمی فونیکس — Beta 5 Signature Motion */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -116,7 +116,7 @@
     var btn = document.createElement("button");
     btn.className = "menu-btn";
     btn.type = "button";
-    btn.setAttribute("aria-label", "منو");
+    btn.setAttribute("aria-label", "باز کردن منو");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", list.id);
     btn.innerHTML = "<span></span><span></span>";
@@ -124,6 +124,7 @@
     function setMenu(open) {
       root.classList.toggle("nav-open", open);
       btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
       document.body.style.overflow = open ? "hidden" : "";
     }
     btn.addEventListener("click", function () { setMenu(!root.classList.contains("nav-open")); });
